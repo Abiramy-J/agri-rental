@@ -1,0 +1,539 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-glow hero-glow-3"></div>
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+  </div>
+
+  <div class="container hero-container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <!-- Badge -->
+          <div class="hero-badge animate-fade-in-down">
+            <div class="badge-glow"></div>
+            <span class="badge-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L13.5 7H18L14.5 10L16 15L12 12L8 15L9.5 10L6 7H10.5L12 2Z"/>
+              </svg>
+            </span>
+            <span class="badge-text">Sri Lanka's #1 Agricultural Platform</span>
+            <span class="badge-shine"></span>
+          </div>
+
+          <!-- Main Title -->
+          <h1 class="hero-title animate-fade-in-up">
+            <span class="title-line">Growth, Powered</span>
+            <span class="title-line">by <span class="text-highlight">Sharing</span></span>
+          </h1>
+
+          <!-- Description -->
+          <p class="hero-description animate-fade-in-up delay-100">
+            Your one-stop platform for agricultural machinery, farmland, and skilled workers.
+            Connect with trusted partners and grow your farm to new heights.
+          </p>
+
+          <!-- Search Box -->
+          <div class="hero-search animate-fade-in-up delay-200">
+            <form class="search-form" (ngSubmit)="onSearch()">
+              <div class="search-wrapper">
+                <div class="search-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                  </svg>
+                </div>
+                <input
+                  type="text"
+                  class="search-input"
+                  placeholder="Search tractors, harvesters, land..."
+                  [(ngModel)]="searchQuery"
+                  name="searchQuery"
+                >
+                <button type="submit" class="search-btn">
+                  <span class="btn-text">Search</span>
+                  <span class="btn-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </form>
+            <div class="search-tags">
+              <span class="tag-label">Popular:</span>
+              <a href="#" class="search-tag">Tractors</a>
+              <a href="#" class="search-tag">Harvesters</a>
+              <a href="#" class="search-tag">Land for Rent</a>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats animate-fade-in-up delay-300">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.5 9.5c-1.03 0-1.9.62-2.29 1.5h-2.92c-.39-.88-1.26-1.5-2.29-1.5s-1.9.62-2.29 1.5H6.79c-.39-.88-1.26-1.5-2.29-1.5C3.12 9.5 2 10.62 2 12s1.12 2.5 2.5 2.5c1.03 0 1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5s1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5 1.38 0 2.5-1.12 2.5-2.5s-1.12-2.5-2.5-2.5z"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" data-count="500">500+</span>
+                <span class="stat-label">Machines</span>
+              </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number" data-count="1200">1,200+</span>
+                <span class="stat-label">Farmers</span>
+              </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div class="stat-content">
+                <span class="stat-number">25</span>
+                <span class="stat-label">Districts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="trust-badges animate-fade-in-up delay-400">
+            <div class="trust-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+              </svg>
+              <span>Verified Users</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+              </svg>
+              <span>Secure Payments</span>
+            </div>
+            <div class="trust-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <span>Quality Assured</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Visual -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-visual animate-fade-in delay-200">
+          <!-- Main Card -->
+          <div class="hero-main-card">
+            <div class="card-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=700&fit=crop" alt="Modern Farming" class="card-image">
+              <div class="card-overlay"></div>
+              <div class="card-shine"></div>
+            </div>
+            <div class="card-border"></div>
+          </div>
+
+          <!-- Floating Elements -->
+          <div class="floating-card float-card-1 animate-float">
+            <div class="float-card-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.5 9.5c-1.03 0-1.9.62-2.29 1.5h-2.92c-.39-.88-1.26-1.5-2.29-1.5s-1.9.62-2.29 1.5H6.79c-.39-.88-1.26-1.5-2.29-1.5C3.12 9.5 2 10.62 2 12s1.12 2.5 2.5 2.5c1.03 0 1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5s1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5 1.38 0 2.5-1.12 2.5-2.5s-1.12-2.5-2.5-2.5z"/>
+              </svg>
+            </div>
+            <div class="float-card-content">
+              <span class="float-card-title">Available Now</span>
+              <span class="float-card-value">150+ Tractors</span>
+            </div>
+            <div class="float-card-badge">
+              <span class="live-dot"></span>
+              Live
+            </div>
+          </div>
+
+          <div class="floating-card float-card-2 animate-float delay-300">
+            <div class="float-card-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              </svg>
+            </div>
+            <div class="float-card-content">
+              <span class="float-card-title">Coverage</span>
+              <span class="float-card-value">All 25 Districts</span>
+            </div>
+          </div>
+
+          <div class="floating-card float-card-3 animate-float delay-500">
+            <div class="rating-stars">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <span class="rating-text">4.9/5 Rating</span>
+            <span class="rating-count">2,847 Reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator animate-fade-in delay-500">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span class="scroll-text">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services-section">
+  <div class="section-bg">
+    <div class="section-glow"></div>
+  </div>
+
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Our Services</span>
+      <h2 class="section-title">
+        Everything You Need,
+        <span class="text-gradient">All in One Place</span>
+      </h2>
+      <p class="section-subtitle">Access the tools and resources to grow your agricultural business</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Machine Rentals Card -->
+      <div class="service-card service-card-featured">
+        <div class="service-card-bg"></div>
+        <div class="service-card-content">
+          <div class="service-icon-box">
+            <div class="icon-glow"></div>
+            <div class="icon-shape">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.5 9.5c-1.03 0-1.9.62-2.29 1.5h-2.92c-.39-.88-1.26-1.5-2.29-1.5s-1.9.62-2.29 1.5H6.79c-.39-.88-1.26-1.5-2.29-1.5C3.12 9.5 2 10.62 2 12s1.12 2.5 2.5 2.5c1.03 0 1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5s1.9-.62 2.29-1.5h2.92c.39.88 1.26 1.5 2.29 1.5 1.38 0 2.5-1.12 2.5-2.5s-1.12-2.5-2.5-2.5z"/>
+                <path d="M20 15H4v2h16v-2zM4 19h16v2H4v-2z"/>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="service-title">Machine Rentals</h3>
+          <p class="service-desc">
+            Find and rent tractors, harvesters, tillers, and other farm machinery from verified owners near you.
+          </p>
+
+          <ul class="service-features">
+            <li>
+              <span class="feature-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              500+ Machines Available
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Verified & Trusted Owners
+            </li>
+            <li>
+              <span class="feature-check">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Flexible Rental Periods
+            </li>
+          </ul>
+
+          <a routerLink="/machines" class="service-btn">
+            <span>Browse Machines</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <div class="service-card-border"></div>
+      </div>
+
+      <!-- Farm Land Card -->
+      <div class="service-card">
+        <div class="coming-soon-ribbon">
+          <span>Coming Soon</span>
+        </div>
+        <div class="service-card-bg"></div>
+        <div class="service-card-content">
+          <div class="service-icon-box cyan">
+            <div class="icon-glow cyan"></div>
+            <div class="icon-shape">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="service-title">Farm Land Leasing</h3>
+          <p class="service-desc">
+            Search for productive farmland to lease with clear utility information and fair pricing.
+          </p>
+
+          <ul class="service-features">
+            <li>
+              <span class="feature-check cyan">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Verified Land Listings
+            </li>
+            <li>
+              <span class="feature-check cyan">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Water & Utility Info
+            </li>
+            <li>
+              <span class="feature-check cyan">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Seasonal Contracts
+            </li>
+          </ul>
+
+          <button class="service-btn disabled">
+            <span>Coming Soon</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="service-card-border cyan"></div>
+      </div>
+
+      <!-- Hire Workers Card -->
+      <div class="service-card">
+        <div class="coming-soon-ribbon orange">
+          <span>Coming Soon</span>
+        </div>
+        <div class="service-card-bg"></div>
+        <div class="service-card-content">
+          <div class="service-icon-box orange">
+            <div class="icon-glow orange"></div>
+            <div class="icon-shape">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="service-title">Hire Farm Workers</h3>
+          <p class="service-desc">
+            Connect with agents to hire skilled farm workers for daily, weekly, or seasonal jobs.
+          </p>
+
+          <ul class="service-features">
+            <li>
+              <span class="feature-check orange">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Skilled Workers
+            </li>
+            <li>
+              <span class="feature-check orange">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Background Verified
+            </li>
+            <li>
+              <span class="feature-check orange">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </span>
+              Flexible Hiring
+            </li>
+          </ul>
+
+          <button class="service-btn disabled">
+            <span>Coming Soon</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="service-card-border orange"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features/Why Choose Us Section -->
+<section class="features-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="features-visual">
+          <div class="visual-main">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=700&fit=crop" alt="Farm Worker" class="visual-image">
+            <div class="visual-overlay"></div>
+          </div>
+          <div class="visual-badge">
+            <span class="badge-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L13.5 7H18L14.5 10L16 15L12 12L8 15L9.5 10L6 7H10.5L12 2Z"/>
+              </svg>
+            </span>
+            <div class="badge-content">
+              <span class="badge-number">10+</span>
+              <span class="badge-text">Years of Excellence</span>
+            </div>
+          </div>
+          <div class="visual-accent-1"></div>
+          <div class="visual-accent-2"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="features-content">
+          <span class="section-label">Why Choose Us</span>
+          <h2 class="section-title">
+            The Smart Way to
+            <span class="text-gradient">Farm Better</span>
+          </h2>
+          <p class="features-desc">
+            AgriRental connects Sri Lankan farmers with the resources they need, when they need them.
+            No more expensive equipment purchases or unreliable workers.
+          </p>
+
+          <div class="features-list">
+            <div class="feature-card">
+              <div class="feature-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>Verified & Trusted</h4>
+                <p>All machine owners and workers are verified for your safety and peace of mind.</p>
+              </div>
+              <div class="feature-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>Save Money</h4>
+                <p>Rent only when you need it. No large capital investments required for equipment.</p>
+              </div>
+              <div class="feature-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              </div>
+              <div class="feature-content">
+                <h4>Island-Wide Network</h4>
+                <p>Find resources near you across all 25 districts of Sri Lanka.</p>
+              </div>
+              <div class="feature-arrow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="cta-gradient"></div>
+    <div class="cta-pattern"></div>
+    <div class="cta-glow cta-glow-1"></div>
+    <div class="cta-glow cta-glow-2"></div>
+  </div>
+
+  <div class="container position-relative">
+    <div class="cta-content text-center">
+      <span class="cta-label animate-fade-in-down">Join Our Community</span>
+      <h2 class="cta-title animate-fade-in-up">
+        Ready to Transform Your
+        <span class="text-gradient">Farming Business?</span>
+      </h2>
+      <p class="cta-desc animate-fade-in-up delay-100">
+        Join thousands of farmers and machine owners across Sri Lanka.
+        Start renting, listing, and growing today.
+      </p>
+
+      <div class="cta-actions animate-fade-in-up delay-200">
+        <a routerLink="/register" class="cta-btn-primary">
+          <span>Get Started Free</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a routerLink="/login" class="cta-btn-secondary">
+          <span>Learn More</span>
+        </a>
+      </div>
+
+      <div class="cta-stats animate-fade-in-up delay-300">
+        <div class="cta-stat">
+          <span class="cta-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </span>
+          <span>Free to join</span>
+        </div>
+        <div class="cta-stat">
+          <span class="cta-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </span>
+          <span>No credit card required</span>
+        </div>
+        <div class="cta-stat">
+          <span class="cta-stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </span>
+          <span>Cancel anytime</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

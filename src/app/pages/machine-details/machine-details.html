@@ -1,0 +1,283 @@
+<section class="details-section">
+  <!-- Background -->
+  <div class="page-bg">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+  </div>
+
+  <div class="container">
+    <!-- Back Button -->
+    <a routerLink="/machines" class="back-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Machines
+    </a>
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading-container">
+        <div class="spinner spinner-lg spinner-primary"></div>
+        <p>Loading machine details...</p>
+      </div>
+    } @else if (machine()) {
+      <div class="details-grid">
+        <!-- Left Column - Images & Info -->
+        <div class="details-main">
+          <!-- Image Gallery -->
+          <div class="image-gallery">
+            <div class="main-image">
+              @if (machine()!.images && machine()!.images.length > 0) {
+                <img [src]="machine()!.images[selectedImage()].imageUrl" [alt]="machine()!.name">
+              } @else if (machine()!.primaryImageUrl) {
+                <img [src]="machine()!.primaryImageUrl" [alt]="machine()!.name">
+              } @else {
+                <div class="no-image">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+                </div>
+              }
+
+              <!-- Badges -->
+              <div class="image-badges">
+                <span class="badge badge-type">{{ getMachineTypeName(machine()!.machineType) }}</span>
+                @if (machine()!.hasOperator) {
+                  <span class="badge badge-operator">Operator Available</span>
+                }
+              </div>
+            </div>
+
+            @if (machine()!.images && machine()!.images.length > 1) {
+              <div class="thumbnail-grid">
+                @for (image of machine()!.images; track image.id; let i = $index) {
+                  <button
+                    class="thumbnail"
+                    [class.active]="selectedImage() === i"
+                    (click)="selectImage(i)"
+                  >
+                    <img [src]="image.imageUrl" [alt]="'Image ' + (i + 1)">
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Machine Info -->
+          <div class="info-card">
+            <h1 class="machine-title">{{ machine()!.name }}</h1>
+
+            <div class="machine-meta">
+              <div class="meta-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>{{ machine()!.district }}{{ machine()!.city ? ', ' + machine()!.city : '' }}</span>
+              </div>
+              <div class="meta-item">
+                <div class="rating-stars">
+                  @for (star of getRatingStars(machine()!.averageRating); track $index) {
+                    <svg width="16" height="16" viewBox="0 0 24 24" [class.filled]="star === 1" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  }
+                </div>
+                <span>{{ machine()!.averageRating.toFixed(1) }} ({{ machine()!.totalReviews }} reviews)</span>
+              </div>
+            </div>
+
+            <p class="machine-description">{{ machine()!.description }}</p>
+
+            <!-- Specifications -->
+            <div class="specs-section">
+              <h3 class="section-title">Specifications</h3>
+              <div class="specs-grid">
+                @if (machine()!.brand) {
+                  <div class="spec-item">
+                    <span class="spec-label">Brand</span>
+                    <span class="spec-value">{{ machine()!.brand }}</span>
+                  </div>
+                }
+                @if (machine()!.model) {
+                  <div class="spec-item">
+                    <span class="spec-label">Model</span>
+                    <span class="spec-value">{{ machine()!.model }}</span>
+                  </div>
+                }
+                @if (machine()!.yearOfManufacture) {
+                  <div class="spec-item">
+                    <span class="spec-label">Year</span>
+                    <span class="spec-value">{{ machine()!.yearOfManufacture }}</span>
+                  </div>
+                }
+                @if (machine()!.condition) {
+                  <div class="spec-item">
+                    <span class="spec-label">Condition</span>
+                    <span class="spec-value">{{ machine()!.condition }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Q&A Section -->
+            @if (machine()!.questionAnswers && machine()!.questionAnswers.length > 0) {
+              <div class="qa-section">
+                <h3 class="section-title">Additional Information</h3>
+                <div class="qa-list">
+                  @for (qa of machine()!.questionAnswers; track qa.id) {
+                    <div class="qa-item">
+                      <span class="qa-question">{{ qa.question }}</span>
+                      <span class="qa-answer">{{ qa.answer }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Reviews Section -->
+          <div class="reviews-card">
+            <h3 class="section-title">
+              Reviews
+              <span class="review-count">({{ reviews().length }})</span>
+            </h3>
+
+            @if (reviews().length > 0) {
+              <div class="reviews-list">
+                @for (review of reviews(); track review.id) {
+                  <div class="review-item">
+                    <div class="review-header">
+                      <div class="reviewer-avatar">
+                        {{ review.reviewerName.charAt(0) }}
+                      </div>
+                      <div class="reviewer-info">
+                        <span class="reviewer-name">{{ review.reviewerName }}</span>
+                        <span class="review-date">{{ formatDate(review.createdAt) }}</span>
+                      </div>
+                      <div class="review-rating">
+                        @for (star of getRatingStars(review.machineRating); track $index) {
+                          <svg width="14" height="14" viewBox="0 0 24 24" [class.filled]="star === 1" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        }
+                      </div>
+                    </div>
+                    <p class="review-text">{{ review.machineReviewText }}</p>
+                  </div>
+                }
+              </div>
+            } @else {
+              <p class="no-reviews">No reviews yet for this machine.</p>
+            }
+          </div>
+        </div>
+
+        <!-- Right Column - Booking & Owner -->
+        <div class="details-sidebar">
+          <!-- Pricing Card -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3 class="pricing-title">Rental Rates</h3>
+            </div>
+
+            <div class="pricing-list">
+              <div class="price-row">
+                <span class="price-label">Hourly Rate</span>
+                <span class="price-value">{{ formatPrice(machine()!.hourlyRate) }}</span>
+              </div>
+              @if (machine()!.dailyRate) {
+                <div class="price-row">
+                  <span class="price-label">Daily Rate</span>
+                  <span class="price-value">{{ formatPrice(machine()!.dailyRate!) }}</span>
+                </div>
+              }
+              @if (machine()!.perAcreRate) {
+                <div class="price-row">
+                  <span class="price-label">Per Acre</span>
+                  <span class="price-value">{{ formatPrice(machine()!.perAcreRate!) }}</span>
+                </div>
+              }
+              @if (machine()!.hasOperator && machine()!.operatorChargePerHour) {
+                <div class="price-row operator-row">
+                  <span class="price-label">+ Operator (per hour)</span>
+                  <span class="price-value">{{ formatPrice(machine()!.operatorChargePerHour!) }}</span>
+                </div>
+              }
+            </div>
+
+            <!-- Booking Form -->
+            <div class="booking-form">
+              <div class="form-group">
+                <label class="form-label">Start Date</label>
+                <input type="date" class="form-input" [(ngModel)]="startDate">
+              </div>
+              <div class="form-group">
+                <label class="form-label">End Date</label>
+                <input type="date" class="form-input" [(ngModel)]="endDate">
+              </div>
+
+              @if (machine()!.hasOperator) {
+                <label class="checkbox-wrapper">
+                  <input type="checkbox" [(ngModel)]="includeOperator">
+                  <span class="checkmark">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="checkbox-label">Include Operator</span>
+                </label>
+              }
+
+              <button class="btn-book" (click)="onBook()">
+                <span>Book Now</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Owner Card -->
+          <div class="owner-card">
+            <h3 class="card-title">Machine Owner</h3>
+            <div class="owner-info">
+              <div class="owner-avatar">
+                {{ machine()!.ownerName.charAt(0) }}
+              </div>
+              <div class="owner-details">
+                <span class="owner-name">{{ machine()!.ownerName }}</span>
+                <span class="owner-verified">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  Verified Owner
+                </span>
+              </div>
+            </div>
+
+            <button class="btn-contact" (click)="contactOwner()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              Contact Owner
+            </button>
+
+            <div class="owner-phone">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              {{ machine()!.ownerPhone }}
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="location-card">
+            <h3 class="card-title">Location</h3>
+            <div class="location-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <div>
+                <span class="location-district">{{ machine()!.district }}</span>
+                @if (machine()!.city) {
+                  <span class="location-city">{{ machine()!.city }}</span>
+                }
+                @if (machine()!.location) {
+                  <span class="location-address">{{ machine()!.location }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="error-state">
+        <div class="error-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <h2>Machine Not Found</h2>
+        <p>The machine you're looking for doesn't exist or has been removed.</p>
+        <a routerLink="/machines" class="btn-primary">Browse All Machines</a>
+      </div>
+    }
+  </div>
+</section>
